@@ -17,8 +17,10 @@ import {
   KIT_NOME_COMPLETO,
   PRECOS,
   brl,
+  CYBER_PRORROGADA,
   ehUltimoDia,
   prazoData,
+  prazoDia,
 } from "@/lib/cybermonday";
 
 const ORANGE = "#FF6100";
@@ -26,7 +28,7 @@ const DARK = "#1A1A1A";
 const WA_LINK = getWhatsAppLink("cybermonday");
 
 // ─── Relógio da campanha ──────────────────────────────────────────
-// Começa como "último dia, em andamento" e se ajusta no navegador: mostra a
+// Começa como "em andamento, antes do último dia" e se ajusta no navegador: mostra a
 // data se ainda não for o último dia e "terminou" depois do prazo.
 function useCampanha() {
   const [now, setNow] = useState<Date | null>(null);
@@ -39,15 +41,18 @@ function useCampanha() {
   return {
     restante,
     terminou: restante === 0,
-    hoje: now ? ehUltimoDia(now) : true,
+    hoje: now ? ehUltimoDia(now) : false,
     data: prazoData(),
+    dia: prazoDia(),
+    prorrogada: CYBER_PRORROGADA,
   };
 }
 
 type Campanha = ReturnType<typeof useCampanha>;
 
 function soAte(c: Campanha) {
-  return c.hoje ? `Só hoje, ${c.data}` : `Só até ${c.data}`;
+  if (c.hoje) return `Só hoje, ${c.data}`;
+  return c.prorrogada ? `Estendida até ${c.dia}` : `Só até ${c.data}`;
 }
 
 // ─── Peças reaproveitadas ─────────────────────────────────────────
@@ -420,7 +425,11 @@ function Contagem({ c }: { c: Campanha }) {
         ) : (
           <>
             <p className="hidden sm:block font-display font-bold text-sm text-white">
-              A Cyber Monday da Zibrand termina {c.hoje ? "hoje" : `em ${c.data}`}, às 23h59
+              {c.hoje
+                ? "A Cyber Monday da Zibrand termina hoje, às 23h59"
+                : c.prorrogada
+                  ? `A Cyber Monday da Zibrand foi estendida até ${c.dia}, às 23h59`
+                  : `A Cyber Monday da Zibrand termina em ${c.data}, às 23h59`}
             </p>
             <div className="flex items-center gap-1.5" aria-label={`Faltam ${d} dias, ${h} horas, ${m} minutos e ${s} segundos`}>
               {d > 0 && pill(d, d === 1 ? "dia" : "dias")}
@@ -611,6 +620,13 @@ function Heroi({ c }: { c: Campanha }) {
                   {c.terminou ? "Encerrada" : `${soAte(c)}.`}
                 </span>
               </div>
+              {c.prorrogada && !c.terminou && (
+                <div className="mt-4 flex justify-center lg:justify-start">
+                  <span className="inline-flex items-center gap-1.5 bg-white text-[#1A1A1A] rounded-full px-3 py-1 font-display font-black text-xs uppercase tracking-wider animate-pulse-glow">
+                    ⏰ {c.hoje ? "Prorrogada · último dia" : `Prorrogada até ${c.dia.split(",")[0]}`}
+                  </span>
+                </div>
+              )}
             </Reveal>
 
             <Reveal delay={0.1}>
@@ -1590,7 +1606,13 @@ function Prazo({ c }: { c: Campanha }) {
     <section className="bg-[#FF6100] border-y-2 border-[#1A1A1A] py-14 lg:py-20">
       <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
         <h2 className="font-display font-black text-3xl lg:text-5xl uppercase tracking-tight leading-[1.05] text-white">
-          {c.terminou ? "A Cyber Monday terminou" : `A Cyber Monday fecha ${c.hoje ? "hoje" : `em ${c.data},`} às 23h59`}
+          {c.terminou
+            ? "A Cyber Monday terminou"
+            : c.hoje
+              ? "A Cyber Monday fecha hoje às 23h59"
+              : c.prorrogada
+                ? `A Cyber Monday foi estendida até ${c.dia}, às 23h59`
+                : `A Cyber Monday fecha em ${c.data}, às 23h59`}
         </h2>
         <p className="mt-5 text-base text-white/90 leading-relaxed">
           {c.terminou
@@ -1688,7 +1710,7 @@ function ChamadaFinal({ c }: { c: Campanha }) {
         <p className="mt-5 text-base text-white/65 leading-relaxed">
           {c.terminou
             ? `R$ ${brl(PRECOS.normal.implantacao)} de implantação mais R$ ${brl(PRECOS.normal.mensal)} por mês de manutenção.`
-            : `R$ ${brl(PRECOS.cyber.implantacao)} de implantação, ou ${PRECOS.cyber.parcelas}x de R$ ${brl(PRECOS.cyber.parcela)}, mais R$ ${brl(PRECOS.cyber.mensal)} por mês de manutenção. ${c.hoje ? "Só hoje, até 23h59." : `Só até ${c.data}, às 23h59.`}`}
+            : `R$ ${brl(PRECOS.cyber.implantacao)} de implantação, ou ${PRECOS.cyber.parcelas}x de R$ ${brl(PRECOS.cyber.parcela)}, mais R$ ${brl(PRECOS.cyber.mensal)} por mês de manutenção. ${c.hoje ? "Só hoje, até 23h59." : c.prorrogada ? `Estendida até ${c.dia}, às 23h59.` : `Só até ${c.data}, às 23h59.`}`}
         </p>
         <div className="mt-8 max-w-sm mx-auto">
           <CtaGirando full />

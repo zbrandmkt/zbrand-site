@@ -1,7 +1,11 @@
 // Cyber Monday Zibrand — Kit Essencial para Fornecedores de Eventos.
 // Para estender a campanha (até 02/12, 23h59), troque só o DEADLINE.
 
-export const CYBER_DEADLINE = new Date("2026-11-30T23:59:59-03:00");
+export const CYBER_DEADLINE = new Date("2026-12-02T23:59:59-03:00");
+
+// Campanha estendida em 30/11 (era até 30/11, 23h59). Mostra os textos de
+// "prorrogada" e o selo ⏰. Volte para false numa próxima campanha.
+export const CYBER_PRORROGADA = true;
 
 export const CYBER_ORIGEM = "cybermonday";
 
@@ -49,6 +53,12 @@ function diaBrasilia(date: Date) {
 /** "30/11" — a data do prazo no horário de Brasília. */
 export function prazoData() {
   return diaBrasilia(CYBER_DEADLINE);
+}
+
+/** "quarta, 02/12" — dia da semana e data do prazo, em Brasília. */
+export function prazoDia() {
+  const semana = CYBER_DEADLINE.toLocaleDateString("pt-BR", { timeZone: TZ, weekday: "long" }).replace("-feira", "");
+  return `${semana}, ${prazoData()}`;
 }
 
 /** True quando hoje (em Brasília) é o último dia da campanha. */

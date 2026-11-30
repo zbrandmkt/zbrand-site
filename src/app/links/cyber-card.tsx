@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion, useReducedMotion } from "framer-motion";
-import { CYBER_DEADLINE, PRECOS, brl, ehUltimoDia, prazoData } from "@/lib/cybermonday";
+import { CYBER_DEADLINE, CYBER_PRORROGADA, PRECOS, brl, ehUltimoDia, prazoData, prazoDia } from "@/lib/cybermonday";
 
 // Card de destaque da Cyber Monday no link da bio. Some sozinho depois do prazo.
 
@@ -30,7 +30,7 @@ function useRestante() {
   }, []);
   return {
     restante: agora ? Math.max(0, CYBER_DEADLINE.getTime() - agora.getTime()) : null,
-    hoje: agora ? ehUltimoDia(agora) : true,
+    hoje: agora ? ehUltimoDia(agora) : false,
   };
 }
 
@@ -65,7 +65,13 @@ export function CyberCard() {
 
           <span className="inline-flex items-center gap-1.5 whitespace-nowrap bg-[#FF6100] text-white rounded-full px-2.5 py-1 font-display font-black text-[9px] uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse-glow" />
-            Cyber Monday · {hoje ? "só hoje" : `até ${prazoData()}`}
+            {hoje
+              ? CYBER_PRORROGADA
+                ? "⏰ Prorrogada · último dia"
+                : "Cyber Monday · só hoje"
+              : CYBER_PRORROGADA
+                ? `⏰ Prorrogada até ${prazoDia()}`
+                : `Cyber Monday · até ${prazoData()}`}
           </span>
 
           <p className="font-display font-black text-white uppercase leading-[1.05] text-[17px] mt-2.5">
