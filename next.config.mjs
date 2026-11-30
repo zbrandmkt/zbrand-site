@@ -7,6 +7,11 @@ const nextConfig = {
         destination: "/servicos/social-media",
         permanent: true,
       },
+      {
+        source: "/black",
+        destination: "/cybermonday",
+        permanent: false,
+      },
     ];
   },
 };

@@ -1,0 +1,57 @@
+// Cyber Monday Zibrand — Kit Essencial para Fornecedores de Eventos.
+// Para estender a campanha (até 02/12, 23h59), troque só o DEADLINE.
+
+export const CYBER_DEADLINE = new Date("2026-11-30T23:59:59-03:00");
+
+export const CYBER_ORIGEM = "cybermonday";
+
+export const KIT_NOME = "Kit Essencial";
+export const KIT_NOME_COMPLETO = "Kit Essencial para Fornecedores de Eventos";
+
+export const CYBER_WHATSAPP_TEXT = `Oi! Vi a Cyber Monday da Zibrand e quero o ${KIT_NOME_COMPLETO}.`;
+
+// Mídia do topo da página. Quando a imagem da zebra (ou o vídeo) ficar pronta,
+// troque aqui: { tipo: "imagem", src: "/images/cybermonday/arquivo.webp", alt: "..." }
+// ou { tipo: "video", youtubeId: "xxxxxxxxxxx" }.
+export const HERO_MIDIA:
+  | { tipo: "imagem"; src: string; alt: string }
+  | { tipo: "video"; youtubeId: string } = {
+  tipo: "imagem",
+  src: "/images/cybermonday/zebra-neon.webp",
+  alt: "A zebra mascote da Zibrand segurando uma placa neon de Cyber Monday",
+};
+
+// Zebras da seção "API Oficial x Não Oficial". Quando as imagens ficarem
+// prontas, coloque o caminho aqui (ex.: "/images/cybermonday/zebra-oficial.webp").
+export const API_ILUSTRACOES: { oficial: string | null; naoOficial: string | null } = {
+  oficial: "/images/cybermonday/zebra-oficial.webp",
+  naoOficial: "/images/cybermonday/zebra-nao-oficial.webp",
+};
+
+export const CYBER_VAGAS = { oficial: 6, naoOficial: 6 };
+
+export const PRECOS = {
+  normal: { implantacao: 3500, mensal: 600, ano: 10700 },
+  cyber: { implantacao: 1497, parcela: 499, parcelas: 3, mensal: 297, ano: 5061 },
+  economia: 5639,
+};
+
+export function brl(value: number) {
+  return value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+}
+
+const TZ = "America/Sao_Paulo";
+
+function diaBrasilia(date: Date) {
+  return date.toLocaleDateString("pt-BR", { timeZone: TZ, day: "2-digit", month: "2-digit" });
+}
+
+/** "30/11" — a data do prazo no horário de Brasília. */
+export function prazoData() {
+  return diaBrasilia(CYBER_DEADLINE);
+}
+
+/** True quando hoje (em Brasília) é o último dia da campanha. */
+export function ehUltimoDia(now: Date) {
+  return diaBrasilia(now) === diaBrasilia(CYBER_DEADLINE);
+}

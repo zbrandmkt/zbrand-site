@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { CYBER_WHATSAPP_TEXT } from "@/lib/cybermonday";
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || site.phone.replace("+", "");
 
@@ -14,6 +15,7 @@ const messages: Record<string, string> = {
   personalizado: "Oi! Vim pelo site e quero montar um pacote personalizado com a Zibrand. Pode me ajudar?",
   sobre: "Oi! Li a história de vocês no site e quero conversar sobre como a Zibrand pode ajudar meu negócio de eventos.",
   captacao: "Oi! Vi o serviço de captação de conteúdo da Zibrand e quero saber como funciona para o meu negócio de eventos.",
+  cybermonday: CYBER_WHATSAPP_TEXT,
 };
 
 export function getWhatsAppLink(service: keyof typeof messages = "geral") {

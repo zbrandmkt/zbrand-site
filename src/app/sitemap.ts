@@ -10,6 +10,7 @@ const pages: { path: string; priority: number }[] = [
   { path: "/servicos/automacao", priority: 0.9 },
   { path: "/servicos/social-media", priority: 0.8 },
   { path: "/servicos/captacao", priority: 0.6 },
+  { path: "/cybermonday", priority: 0.8 },
   { path: "/sobre", priority: 0.7 },
   { path: "/politica-de-privacidade", priority: 0.2 },
   { path: "/politica-de-cookies", priority: 0.2 },

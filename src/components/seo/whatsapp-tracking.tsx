@@ -10,11 +10,14 @@ export function WhatsAppTracking() {
       const link = (e.target as HTMLElement | null)?.closest?.("a");
       const href = link?.getAttribute("href") ?? "";
       if (!/api\.whatsapp\.com|wa\.me\//.test(href)) return;
+      // data-origem (no link ou num pai) identifica a campanha, ex.: "cybermonday"
+      const origem = link?.closest<HTMLElement>("[data-origem]")?.dataset.origem;
       window.gtag?.("event", "whatsapp_click", {
         page_path: window.location.pathname,
         link_text: link?.textContent?.trim().slice(0, 80),
+        ...(origem && { origem }),
       });
-      window.fbq?.("track", "Contact");
+      window.fbq?.("track", "Contact", origem ? { origem } : undefined);
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

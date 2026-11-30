@@ -3,10 +3,17 @@
 import { motion } from "framer-motion";
 import { getWhatsAppLink } from "@/lib/whatsapp";
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({
+  service = "geral",
+  origem,
+}: {
+  service?: Parameters<typeof getWhatsAppLink>[0];
+  origem?: string;
+}) {
   return (
     <motion.a
-      href={getWhatsAppLink("geral")}
+      href={getWhatsAppLink(service)}
+      data-origem={origem}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
