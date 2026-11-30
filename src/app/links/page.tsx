@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { getWhatsAppLink } from "@/lib/whatsapp";
 import { site } from "@/lib/site";
+import { CyberCard } from "./cyber-card";
 
 // Página de link da bio do Instagram (@zibrand.assessoria).
 // Os links internos levam utm_source=instagram para medir a bio no Analytics.
@@ -42,6 +43,8 @@ export default function LinksPage() {
           <br />
           Mais orçamentos fechados, do Brasil inteiro.
         </p>
+
+        <CyberCard />
 
         <a
           href={getWhatsAppLink("geral")}
