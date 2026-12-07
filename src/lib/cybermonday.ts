@@ -1,5 +1,9 @@
 // Cyber Monday Zibrand — Kit Essencial para Fornecedores de Eventos.
-// Para estender a campanha (até 02/12, 23h59), troque só o DEADLINE.
+//
+// Pra religar no ano que vem: CYBER_ATIVA = true, CYBER_DEADLINE com a data nova
+// e CYBER_PRORROGADA = false. Com CYBER_ATIVA = false, /cybermonday (e /black)
+// redirecionam pra home, o card some do /links e a página sai do sitemap.
+export const CYBER_ATIVA = false;
 
 export const CYBER_DEADLINE = new Date("2026-12-02T23:59:59-03:00");
 
