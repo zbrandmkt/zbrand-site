@@ -21,9 +21,15 @@ export const metadata: Metadata = {
     description: "Consultoria online: treino montado pra você, no app, com acompanhamento direto comigo.",
     url: "/leto",
     siteName: "Leto dos Anjos",
-    images: [{ url: "/leto/leto-og.jpg", width: 1200, height: 1200, alt: "Leto dos Anjos, personal trainer" }],
+    images: [{ url: "/leto/leto-compartilhar.jpg", width: 1200, height: 630, alt: "Leto dos Anjos, personal trainer – consultoria online" }],
     locale: "pt_BR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Leto dos Anjos | Personal Trainer",
+    description: "Consultoria online: treino montado pra você, no app, com acompanhamento direto comigo.",
+    images: ["/leto/leto-compartilhar.jpg"],
   },
   other: { "theme-color": "#0a0806" },
 };
