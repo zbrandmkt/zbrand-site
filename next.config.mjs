@@ -12,6 +12,12 @@ const nextConfig = {
         destination: "/cybermonday",
         permanent: false,
       },
+      {
+        // link da bio do Leto mudou para o domínio dele; chaveiros NFC antigos apontam pra cá
+        source: "/leto/:path*",
+        destination: "https://letodosanjos.com.br",
+        permanent: true,
+      },
     ];
   },
 };
